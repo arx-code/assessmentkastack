@@ -30,7 +30,12 @@ class OnboardingViewModelTest {
         mockUserRepository = mock()
 
         // Alternative standard Mockito syntax:
-        `when`(mockUserRepository.getUserProfile()).thenReturn(flowOf())
+        // Explicitly pass <UserRepository> to avoid type inference errors
+        mockUserRepository = mock<UserRepository>()
+
+        // Specify generic type for flowOf() or pass dummy value
+//        whenever(mockUserRepository.getUserProfile()).thenReturn(flowOf())
+        whenever(mockUserRepository.userProfile).thenReturn(flowOf())
 
         viewModel = OnboardingViewModel(mockUserRepository)
     }
